@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Anh - My Everything 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #fff5f6 0%, #ffdde1 100%);
+            --accent: #ff8fa3;
+            --glass: rgba(255, 255, 255, 0.4);
+            --text: #4a4a4a;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Thiết kế lại màn hình chào Premium */
+#welcome-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Màu hồng lãng mạn hơn: Gradient từ hồng phấn sang trắng kem */
+    background: radial-gradient(circle, #fff0f5 0%, #ffdee5 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+    cursor: pointer;
+}
+
+.romantic-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Quầng sáng tỏa ra từ trái tim */
+.glow-aura {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 143, 163, 0.3);
+    border-radius: 50%;
+    filter: blur(20px);
+    animation: auraPulse 3s infinite ease-in-out;
+}
+
+.heart-icon {
+    font-size: 65px;
+    z-index: 2;
+    filter: drop-shadow(0 0 15px rgba(255, 143, 163, 0.6));
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Chữ dẫn lãng mạn */
+.welcome-text {
+    margin-top: 35px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #d81b60;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    animation: fadeInText 3s ease-in-out;
+}
+
+@keyframes auraPulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInText {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+        /* Hiệu ứng Bong bóng Trái tim (Canvas) */
+        #bubbleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Bố cục chính - Scrollable trẻ trung */
+        .main-stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: 1.5s;
+        }
+
+        /* Video Frame - Giải quyết lỗi mất hình */
+        .video-container {
+            width: 100%;
+            max-width: 450px; /* Tỉ lệ chuẩn điện thoại */
+            background: #fff;
+            padding: 10px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 143, 163, 0.2);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100%;
+            height: auto; /* Tự động theo tỷ lệ gốc của video */
+            border-radius: 20px;
+            display: block;
+        }
+
+        /* Nội dung thiệp */
+        .message-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 35px;
+            border: 2px solid #ffffff;
+            text-align: center;
+            line-height: 1.8;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+        }
+
+        .text-content {
+            font-size: 1.05rem;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .text-content b { color: var(--accent); }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: right;
+            color: var(--accent);
+        }
+
+        /* Nhãn trang trí */
+        .decoration {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #bbb;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .title { font-size: 2rem; }
+            .message-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="welcome-screen" onclick="startApp()">
+    <div class="romantic-wrap">
+        <div class="glow-aura"></div>
+        <div class="heart-icon">💖</div>
+    </div>
+    <p class="welcome-text">Có một điều bất ngờ nhỏ đang chờ em...</p>
+    <div class="sparkles-lite"></div>
+</div>
+
+    <canvas id="bubbleCanvas"></canvas>
+
+    <div class="main-stage" id="mainStage">
+        <div class="decoration">Our Special Memory</div>
+        
+        <div class="video-container">
+            <video id="birthdayVideo" playsinline loop>
+                <source src="birthday_video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="message-card">
+            <h1 class="title">Chúc mừng sinh nhật <br> vợ yêu Minh Anh 💖</h1>
+            
+            <div class="text-content">
+                Hôm nay là ngày đặc biệt, vì đó là ngày em đến với thế giới và cũng là ngày chị có thêm lý do để biết ơn vì được gặp và yêu em. <br><br>
+                Cảm ơn em vì luôn ở bên, vì những điều nhỏ xíu nhưng ấm áp em mang lại mỗi ngày. Có em, mọi thứ trở nên <b>thật sự trọn vẹn</b> với chị. <br><br>
+                Chị mong tuổi mới của em sẽ thật nhiều niềm vui, thật nhiều tiếng cười, và tất cả những điều em mong muốn đều nhẹ nhàng tìm đến. <br><br>
+                Chị vẫn sẽ ở đây, nắm tay em, cùng em đi qua từng ngày bình thường nhưng <b>thật hạnh phúc 💕</b>
+            </div>
+
+            <div class="signature">
+                Yêu em rất nhiều, <br>
+                LHPL của em 🌷
+            </div>
+        </div>
+        
+        <p style="margin-top: 50px; color: #ff8fa3; font-size: 0.8rem; opacity: 0.6;">Forever & Always 🤍</p>
+    </div>
+
+    <script>
+        function startApp() {
+            // Hiệu ứng chuyển màn hình
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.transform = 'scale(2)';
+            welcome.style.opacity = '0';
+            
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                document.getElementById('mainStage').style.opacity = '1';
+                
+                // Phát video
+                const video = document.getElementById('birthdayVideo');
+                video.play();
+                
+                // Khởi tạo hiệu ứng bong bóng
+                initBubbles();
+            }, 800);
+        }
+
+        // Logic Hiệu ứng Bong bóng Trái tim mềm mại
+        const canvas = document.getElementById('bubbleCanvas');
+        const ctx = canvas.getContext('2d');
+        let bubbles = [];
+
+        function initBubbles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for (let i = 0; i < 25; i++) {
+                bubbles.push(new Bubble());
+            }
+            animate();
+        }
+
+        class Bubble {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 100;
+                this.size = Math.random() * 20 + 10;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.swing = Math.random() * 2;
+                this.swingDir = Math.random() > 0.5 ? 1 : -1;
+            }
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.y / 50) * this.swingDir;
+                if (this.y < -100) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText('💗', this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bubbles.forEach(b => {
+                b.update();
+                b.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
